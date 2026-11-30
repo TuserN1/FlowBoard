@@ -29,7 +29,7 @@ export async function data_filtering_api(filter) {
         const [filtered_data] = await Promise.all([
             axios.get("https://flowboard-api-virid.vercel.app/cards?" + filter),
         ])
-        console.log(filtered_data.data)
+        
         return card_creation(filtered_data.data)
 
 
@@ -44,7 +44,7 @@ export async function get_one_task(id) {
     try {
 
         const data = await axios.get("https://flowboard-api-virid.vercel.app/cards/" + id);
-        console.log(data.data);
+        
 
         return data.data
 
@@ -101,7 +101,7 @@ export async function data_delete_api(id) {
 }
 
 export async function data_position_change_api(id, status) {
-    console.log("id:", id, "status:", status)
+    
     try {
         await axios.patch('https://flowboard-api-virid.vercel.app/cards/' + id + '?password=1234', status)
         return await tasks_data()
@@ -137,7 +137,7 @@ export async function task_generator(discription, count) {
                 }
             }
         )
-        console.log(Number(count));
+        
 
 
 
@@ -187,17 +187,27 @@ export async function task_generator(discription, count) {
 
 
 
-    document.querySelector('#reset').addEventListener('click', () => {
-
-
-        fetch('https://flowboard-api-virid.vercel.app/reset?password=1234', {
-            method: 'POST',
-            headers: {
-                'X-Workspace': 'public'
-            }
-        })
-        document.querySelector('#errorsec').classList.add('hidden')
-
-        tasks_data()
-    })
+   
 }
+document.querySelector('#reseter').addEventListener('click', async  () => {
+    
+    
+   
+    const options = {
+        method: 'POST',
+        url: 'https://flowboard-api-virid.vercel.app/reset?password=1234',
+        headers: {
+            'X-Workspace': 'public'
+        }
+    }
+
+    try {
+        const { data } = await axios.request(options)
+        
+        
+    } catch (error) {
+        console.error(error)
+
+    }
+
+})

@@ -153,7 +153,7 @@ export function card_creation(card) {
 
 
 const add_card_btn = document.querySelector('#addbtn')
-const out_card_btn = document.querySelector('.out')
+const out_card_btn = document.querySelectorAll('.out')
 
 document.querySelector('#refreshbtn').addEventListener('click', refresh_error )
     function refresh_error(){
@@ -173,12 +173,14 @@ add_card_btn.addEventListener('click', () => {
 
 
 })
-out_card_btn.addEventListener('click', () => {
+out_card_btn.forEach(element => {
+    element.addEventListener('click', () => {
     const wizard = document.querySelector('#wizard')
     wizard.classList.toggle("hidden")
 
 
 })
+});
 const priority_filter = document.querySelector('#priority_filter')
 const assignee_filter = document.querySelector('#assignee_filter')
 let search_filter = "";
@@ -237,35 +239,4 @@ export async function modif_from_wizard(e,task){
     
 
 }
-
-
-
-//     const url = "https://flowboard-api-virid.vercel.app/cards?title_like=" + encodeURIComponent(input)
-//     fetch(url)
-//         .then((response) => response.json())
-//         .then((data) =>  {
-//             if(data.length!==0){
-
-//                 const section=document.querySelector('#search_display').parentElement
-//                  if (data.length !== 0) {
-//                 section.classList.remove("hidden")
-//                 ui.search_cards(data)      
-//             } else {
-//                 section.classList.add("hidden")
-//             }
-//         }
-//         })
-//         .catch(error => {
-            
-//             console.error("Error fetching cards:", error);
-//         }
-//         );
-       
-
-
-// }
-
-
-
-
 
